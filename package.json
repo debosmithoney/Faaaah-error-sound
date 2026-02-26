@@ -1,0 +1,101 @@
+{
+  "name": "faaaah-error-sound",
+  "displayName": "Faaaah Error Sound",
+  "description": "Play a sound when integrated terminal commands fail (non-zero exit code).",
+  "version": "0.2.0",
+  "publisher": "debosmit-choudhury",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "sound",
+    "error",
+    "notification",
+    "alert"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "files": [
+    "out",
+    "media",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalErrorSound.testSound",
+        "title": "Faaaah Error Sound: Test Sound"
+      }
+    ],
+    "configuration": {
+      "title": "Faaaah Error Sound",
+      "properties": {
+        "terminalErrorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable sound notification when terminal commands fail."
+        },
+        "terminalErrorSound.matchTerminalText": {
+          "type": "boolean",
+          "default": true,
+          "description": "Trigger sound when terminal output text matches the configured error pattern."
+        },
+        "terminalErrorSound.pattern": {
+          "type": "string",
+          "default": "\\b(error|failed|exception|traceback|fatal)\\b",
+          "description": "Regex pattern for terminal line matching (case-insensitive)."
+        },
+        "terminalErrorSound.cooldownMs": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 0,
+          "description": "Minimum delay between sound notifications."
+        },
+        "terminalErrorSound.soundFile": {
+          "type": "string",
+          "default": "",
+          "description": "Optional sound file path. Supports absolute path, ~/path, or path relative to extension folder like media/error.wav."
+        },
+        "terminalErrorSound.soundCommand.macos": {
+          "type": "string",
+          "default": "afplay /System/Library/Sounds/Glass.aiff",
+          "description": "Shell command to play a sound on macOS. If soundFile is set and this contains {soundFile}, it will be replaced."
+        },
+        "terminalErrorSound.soundCommand.linux": {
+          "type": "string",
+          "default": "paplay /usr/share/sounds/freedesktop/stereo/dialog-error.oga",
+          "description": "Shell command to play a sound on Linux. If soundFile is set and this contains {soundFile}, it will be replaced."
+        },
+        "terminalErrorSound.soundCommand.windows": {
+          "type": "string",
+          "default": "powershell -c \"[console]::beep(1000,300)\"",
+          "description": "Shell command to play a sound on Windows. If soundFile is set and this contains {soundFile}, it will be replaced."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5",
+    "vsce": "^2.15.0"
+  },
+  "author": "Debosmit Choudhury",
+  "icon": "media/icon.png"
+}

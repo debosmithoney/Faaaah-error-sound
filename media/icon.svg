@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c0f16"/>
+      <stop offset="50%" stop-color="#8b121f"/>
+      <stop offset="100%" stop-color="#ff4d00"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="384" cy="116" r="72" fill="#ffdf52" filter="url(#glow)"/>
+  <path d="M145 299h56l87 73V140l-87 73h-56z" fill="#fff8f1"/>
+  <path d="M320 201c31 18 50 45 50 75s-19 57-50 75" fill="none" stroke="#fff8f1" stroke-width="20" stroke-linecap="round"/>
+  <path d="M350 171c49 30 78 73 78 105s-29 75-78 105" fill="none" stroke="#ffd9c2" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+  <path d="M372 84l14 30 33 4-24 23 6 33-29-15-29 15 6-33-24-23 33-4z" fill="#6b0000"/>
+  <text x="255" y="466" text-anchor="middle" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="#fff8f1">FAAAAH</text>
+</svg>

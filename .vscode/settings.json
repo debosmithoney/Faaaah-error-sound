@@ -1,0 +1,7 @@
+{
+  "terminalErrorSound.enabled": true,
+  "terminalErrorSound.matchTerminalText": true,
+  "terminalErrorSound.pattern": "\\b(error|failed|exception|traceback|fatal)\\b",
+  "terminalErrorSound.cooldownMs": 500,
+  "terminalErrorSound.soundFile": "media/error.wav"
+}

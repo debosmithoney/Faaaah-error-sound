@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+src/**
+**/*.ts
+**/*.map
+.git/**
+.gitignore
+node_modules/**
+!media/**
