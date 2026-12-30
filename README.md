@@ -1,81 +1,69 @@
 # Faaaah Error Sound
 
-Play a sound when integrated terminal commands fail or terminal output matches an error pattern.
+<img src="media/icon.png" width="88" alt="Extension icon" align="right"/>
+
+A VS Code extension that makes failed terminal commands audible, so you can notice errors while looking elsewhere in your editor.
+
+**TypeScript · VS Code Extension API · MIT**
 
 ## Features
 
-- Detects non-zero exit codes from integrated terminal commands.
-- Uses shell execution events when available, with terminal close fallback.
-- Detects error-like terminal text with configurable regex.
-- Runs platform-specific sound command (macOS/Linux/Windows).
-- Falls back to terminal bell (`\a`) if sound command fails.
-- Includes cooldown to prevent noisy repeat alerts.
-- Includes a command palette action to test sound playback.
+- Detect non-zero command exit codes through shell integration, with a terminal-close fallback.
+- Match configurable error patterns in terminal text.
+- Deduplicate recently seen lines and apply a cooldown between alerts.
+- Configure sound playback for macOS, Linux or Windows, or use a custom sound file.
+- Fall back to a terminal bell if the playback command fails.
 
-## Extension Settings
+## Try it locally
 
-This extension contributes the following settings:
-
-- `terminalErrorSound.enabled` (boolean)
-- `terminalErrorSound.matchTerminalText` (boolean)
-- `terminalErrorSound.pattern` (string regex)
-- `terminalErrorSound.cooldownMs` (number)
-- `terminalErrorSound.soundFile` (string)
-- `terminalErrorSound.soundCommand.macos` (string)
-- `terminalErrorSound.soundCommand.linux` (string)
-- `terminalErrorSound.soundCommand.windows` (string)
-
-Run `Faaaah Error Sound: Test Sound` from the command palette to verify audio setup instantly.
-
-## Add Your Own Audio
-
-You have two options:
-
-1. Put your file in the extension folder, for example `media/error.wav`, then set:
-
-```json
-"terminalErrorSound.soundFile": "media/error.wav"
-```
-
-2. Use an absolute path:
-
-```json
-"terminalErrorSound.soundFile": "/Users/you/sounds/error.wav"
-```
-
-When `soundFile` is set, the extension auto-builds the correct command for your OS.
-If you want full control, set `terminalErrorSound.soundCommand.<os>` and include `{soundFile}` in it.
-
-## Development
+Requires VS Code 1.85+ and Node.js/npm.
 
 ```bash
-npm install
+npm ci
 npm run compile
 ```
 
-Press `F5` in VS Code to run an Extension Development Host.
+Open the repository in VS Code and press `F5` to launch an Extension Development Host. Open the Command Palette and run **Faaaah Error Sound: Test Sound**.
 
-## Package
+## Configuration
+
+| Setting (prefix: `terminalErrorSound.`) | Default / behaviour |
+| --- | --- |
+| `enabled` | `true` — enables alerts |
+| `matchTerminalText` | `true` — matches terminal text |
+| `pattern` | Case-insensitive error-pattern regex |
+| `cooldownMs` | `1500` — minimum interval between alerts |
+| `soundFile` | Optional absolute, home-relative or extension-relative path |
+| `soundCommand.macos` | macOS playback command |
+| `soundCommand.linux` | Linux playback command |
+| `soundCommand.windows` | Windows playback command |
+
+Example VS Code user settings:
+
+```json
+{
+  "terminalErrorSound.enabled": true,
+  "terminalErrorSound.cooldownMs": 2000
+}
+```
+
+To play your own sound, set `terminalErrorSound.soundFile` to a trusted local audio file. Custom playback commands support a `{soundFile}` placeholder.
+
+**Security note:** Playback commands execute locally through the shell. Only use trusted sound paths and command settings; do not run this extension with untrusted workspace configurations. Platform audio tools and shell integration availability can affect detection/playback.
+
+## Package and install
 
 ```bash
-npm install
 npm run package
 ```
 
-This generates a `.vsix` file in the project root.
+This produces a `.vsix` package. In VS Code, open Extensions, choose **Install from VSIX…**, and select the generated package.
 
-## Publish to VS Code Marketplace
-
-1. Update `publisher` in `package.json` to your Marketplace publisher ID.
-2. Bump the extension `version`.
-3. Create a Personal Access Token in Azure DevOps for Marketplace publishing.
-4. Login and publish:
+For maintainers publishing to the Marketplace, confirm the publisher ID in `package.json`, bump the version, then authenticate with the VS Code extension publishing tool:
 
 ```bash
 npx vsce login <your-publisher-name>
 npm run publish
 ```
 
-## License
-
-MIT
+See [CHANGELOG.md](CHANGELOG.md) for release notes and [LICENSE](LICENSE) for the MIT license.
